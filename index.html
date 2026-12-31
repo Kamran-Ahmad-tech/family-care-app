@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join your family on Family Care Connect</title>
+<link rel="icon" href="logo.png">
+<meta property="og:image" content="https://kamran-ahmad-tech.github.io/family-care-app/logo.png">
+<meta property="og:title" content="Join your family on Family Care Connect">
+<meta property="og:description" content="Medicine alerts, documents and bills for the whole family.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 500 16px/1.55 'Plus Jakarta Sans', system-ui, sans-serif; background: #FBF5EC; color: #0E3B3C; }
+  header { background: #0E3B3C; color: #fff; padding: 40px 24px 48px; border-radius: 0 0 36px 36px; }
+  main, .in { max-width: 480px; margin: 0 auto; }
+  svg { width: 100%; height: 72px; display: block; margin-bottom: 20px; }
+  .beat { fill: none; stroke: #F2664A; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+          stroke-dasharray: 700; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
+  .logo { width: 84px; height: 84px; display: block; margin-bottom: 8px; }
+  h1 { font-size: 32px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  header p { margin-top: 10px; color: #cfe0de; }
+  main { padding: 24px; }
+  .code { background: #fff; border: 1px solid #EBE1D2; border-radius: 24px; padding: 18px 22px; margin-bottom: 24px; }
+  .code b { display: block; font-size: 28px; font-weight: 800; letter-spacing: .05em; }
+  h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  section { margin-bottom: 26px; }
+  section p { color: #48615F; }
+  .btn { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 18px;
+         border-radius: 20px; margin-top: 12px; background: #0E3B3C; color: #fff; }
+  .btn.soft { background: #D5EFEA; color: #0E3B3C; }
+  .btn:focus-visible { outline: 3px solid #F2664A; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .beat { animation: none; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img class="logo" src="logo.png" alt="Family Care Connect logo">
+  <svg viewBox="0 0 480 72" aria-hidden="true"><path class="beat" d="M0 36H150L172 26L198 36L216 44L240 6L268 66L292 36L330 28L356 36H480"/></svg>
+  <h1>You are invited to your family</h1>
+  <p>Medicine alerts, documents and bills, shared by everyone at home.</p>
+</div></header>
+<main>
+  <div class="code" id="codeBox" hidden>Your family code<b id="code"></b></div>
+  <section>
+    <h2>1. Get the app</h2>
+    <p>For Android phones. If Chrome asks, allow it to install this app.</p>
+    <a class="btn" id="download" href="FamilyCareConnect.apk" download>Download the app</a>
+  </section>
+  <section>
+    <h2>2. Open it and join</h2>
+    <p>Create your account. The family code is filled in for you, so just tap Join family.</p>
+    <a class="btn soft" id="open" href="intent://join#Intent;scheme=familycare;package=com.kamran.familycareconnect;end">I installed it, open the app</a>
+  </section>
+</main>
+<script>
+  const found = /FC-[A-Z0-9]{6}/.exec((new URLSearchParams(location.search).get('code') || '').toUpperCase());
+  if (found) {
+    const code = found[0];
+    document.getElementById('code').textContent = code;
+    document.getElementById('codeBox').hidden = false;
+    document.getElementById('open').href = 'intent://join?code=' + code
+      + '#Intent;scheme=familycare;package=com.kamran.familycareconnect;end';
+    // The app reads this copied code when it opens for the first time.
+    const copy = () => { if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {}); };
+    document.getElementById('download').addEventListener('click', copy);
+    document.getElementById('open').addEventListener('click', copy);
+  }
+</script>
+</body>
+</html>
